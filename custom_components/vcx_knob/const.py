@@ -98,7 +98,7 @@ class Command(StrEnum):
     JIENENG = "13"  # 节能/关闭
 
     # 翻盖翻圈子命令
-    FENWEIDENG = "1A"  # 氛围灯
+    FENWEIDENG = "1A"  # 氛围灯/夜灯（2026-12-06 实测：此码切换的正是遥控器夜灯，状态位为 Type01 data2 bit2）
     ZIJIE = "11"  # 自洁
     PENTOU = "1B"  # 喷头
 
@@ -113,7 +113,7 @@ class Command(StrEnum):
     SHUIMIAN = "18"  # 水面
 
     # 灯光命令
-    GUANGDENG = "50"  # 夜灯（需要确认实际命令码）
+    # 注：曾误设 GUANGDENG = "50" 为夜灯命令码，实测该码无效，已删除（见 FENWEIDENG 说明）
     GUANGDANG = "51"  # 灯光亮度（需要确认实际命令码）
 
     # 语音命令
@@ -273,7 +273,7 @@ SWITCHES = [
         key="night_light",
         name="夜灯",
         entity_category=EntityCategory.CONFIG,
-        command=Command.GUANGDENG,
+        command=Command.FENWEIDENG,
     ),
     SwitchEntityDescription(
         key="foot_sensor",

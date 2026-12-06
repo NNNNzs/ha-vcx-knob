@@ -74,8 +74,8 @@ SWITCH_DESCRIPTIONS: tuple[VCXKnobSwitchDescription, ...] = (
         key="night_light",
         name="夜灯",
         icon="mdi:lightbulb-night",
-        command=Command.GUANGDENG,
-        state_key="lights_enabled",
+        command=Command.FENWEIDENG,
+        state_key="night_light_enabled",
         entity_category=EntityCategory.CONFIG,
     ),
     VCXKnobSwitchDescription(

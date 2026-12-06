@@ -210,7 +210,8 @@ def decode_type_01_packet(data1: int, data2: int, data3: int) -> dict:
     - 第6位: 自动氛围灯状态
     - 第5位: 氛围灯状态
     - 第4位: 呼吸氛围灯状态
-    - 第3-0位: 保留
+    - 第2位: 夜灯状态（2026-12-06 遥控器实测抓包确认）
+    - 其余位: 保留
 
     data3 的位布局 (第6个字节):
     - 第7位: 润壁状态
@@ -243,6 +244,7 @@ def decode_type_01_packet(data1: int, data2: int, data3: int) -> dict:
     autofenweideng_status = bool(data2 & 0x40)      # 自动氛围灯状态
     fenweideng_status = bool(data2 & 0x20)          # 氛围灯状态
     huxifenweideng_status = bool(data2 & 0x10)      # 呼吸氛围灯状态
+    night_light_status = bool(data2 & 0x04)         # 夜灯状态（实测）
 
     # data3 的位
     runbi_status = bool(data3 & 0x80)               # 润壁状态
@@ -265,6 +267,7 @@ def decode_type_01_packet(data1: int, data2: int, data3: int) -> dict:
         "auto_ambient_light_enabled": autofenweideng_status,
         "ambient_light_enabled": fenweideng_status,
         "breathing_light_enabled": huxifenweideng_status,
+        "night_light_enabled": night_light_status,
         "runbi_enabled": runbi_status,
         "auto_flush_enabled": guanautochong_status,
         "virtual_seat_enabled": xunizhuozuo_status,

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-06
+
+### Fixed
+- 夜灯开关修复（Issue #2）：原命令码 0x50 系猜测、无实际效果。经遥控器按键抓包 + 逐码实测试实：夜灯命令码为 0x1A（小程序标为氛围灯，与遥控器夜灯为同一盏灯），状态位为 Type 01 帧 data2 的 bit 2 (0x04)；夜灯开关改用该命令码，状态改读 night_light_enabled
+
+## [1.0.6] - 2026-12-06
+
 ### Fixed
 - 修复 HA 2026.11+ 上 binary_sensor 平台无法加载：`EntityCategory` 改为从 `homeassistant.const` 导入（Issue #3）
 - 修复每次连接都误报「未找到服务 FFA0」：服务检查改用 `BleakGATTServiceCollection.get_service()`，不再对 `str(services)` 做子串匹配（Issue #3）

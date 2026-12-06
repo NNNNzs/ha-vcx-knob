@@ -20,6 +20,7 @@ Home Assistant 实体的状态管理。
     "voice_enabled": bool,
     "sensors_enabled": bool,
     "lights_enabled": bool,
+    "night_light_enabled": bool,
     # Type 02: 温度（根据参考实现更新）
     "water_level": int,
     "water_temp_value": int,
