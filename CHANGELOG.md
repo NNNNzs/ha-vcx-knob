@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- 修复 HA 2026.11+ 上 binary_sensor 平台无法加载：`EntityCategory` 改为从 `homeassistant.const` 导入（Issue #3）
+- 修复每次连接都误报「未找到服务 FFA0」：服务检查改用 `BleakGATTServiceCollection.get_service()`，不再对 `str(services)` 做子串匹配（Issue #3）
+- 修复配对/扫描/设备信息三个服务回调协程从未被 await：lambda 改为 `functools.partial` 绑定异步 handler（Issue #3）
+- 删除 `services.yaml` 中重复定义的 `send_command`（Issue #3 评论）
+
 ## [1.0.5] - 2026-10-10
 
 ### Fixed

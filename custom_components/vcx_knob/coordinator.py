@@ -247,7 +247,7 @@ class VCXKnobBLEClient:
 
                 # 验证服务 UUID 存在
                 services = self._client.services
-                if BLE_SERVICE_UUID not in str(services):
+                if services.get_service(BLE_SERVICE_UUID) is None:
                     _LOGGER.warning(
                         "在设备服务中未找到服务 UUID %s: %s",
                         BLE_SERVICE_UUID,

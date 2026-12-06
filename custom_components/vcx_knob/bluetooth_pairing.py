@@ -6,6 +6,7 @@ VCX-Knob 蓝牙配对服务
 """
 
 import asyncio
+import functools
 import logging
 from typing import Any
 
@@ -203,7 +204,7 @@ async def async_setup_services(hass: HomeAssistant) -> None:
     hass.services.async_register(
         DOMAIN,
         SERVICE_PAIR_BLUETOOTH_DEVICE,
-        lambda call: _pair_service_handler(hass, call),
+        functools.partial(_pair_service_handler, hass),
         SERVICE_SCHEMA_PAIR,
     )
     print(f"DEBUG: {SERVICE_PAIR_BLUETOOTH_DEVICE} registered")
@@ -213,7 +214,7 @@ async def async_setup_services(hass: HomeAssistant) -> None:
     hass.services.async_register(
         DOMAIN,
         SERVICE_SCAN_BLUETOOTH,
-        lambda call: _scan_service_handler(hass, call),
+        functools.partial(_scan_service_handler, hass),
         SERVICE_SCHEMA_SCAN,
     )
     print(f"DEBUG: {SERVICE_SCAN_BLUETOOTH} registered")
@@ -223,7 +224,7 @@ async def async_setup_services(hass: HomeAssistant) -> None:
     hass.services.async_register(
         DOMAIN,
         SERVICE_GET_DEVICE_INFO,
-        lambda call: _info_service_handler(hass, call),
+        functools.partial(_info_service_handler, hass),
         SERVICE_SCHEMA_INFO,
     )
     print(f"DEBUG: {SERVICE_GET_DEVICE_INFO} registered")
